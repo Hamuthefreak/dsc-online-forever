@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discord presence daemon</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0d0f14;
+        color: #e6e8ee;
+        font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      main { max-width: 34rem; padding: 2.5rem; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.4rem; letter-spacing: -0.01em; }
+      p { margin: 0 0 1rem; color: #9aa4b8; }
+      code {
+        background: #171b24;
+        border: 1px solid #232936;
+        border-radius: 6px;
+        padding: 0.1rem 0.35rem;
+        font-size: 0.9em;
+        color: #cbd3e1;
+      }
+      ul { margin: 0; padding-left: 1.1rem; color: #9aa4b8; }
+      li { margin-bottom: 0.4rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Discord presence daemon</h1>
+      <p>
+        This project has no web app. The work happens in a Vercel Daemon named
+        <code>presence</code>, which holds one Discord gateway session open.
+      </p>
+      <ul>
+        <li>Daemon output: project Logs, filter on the presence daemon.</li>
+        <li>Healthy output: <code>connected as &lt;you&gt; with presence online</code>.</li>
+        <li>
+          <code>DISCORD_TOKEN</code> must be set for the production environment,
+          then redeploy so the new image receives it.
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
