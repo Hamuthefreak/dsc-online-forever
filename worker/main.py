@@ -208,9 +208,25 @@ class Presence:
                         STATUS,
                     )
                     connected.set()
+                    await self._push_presence(ws)
                 elif event == "RESUMED":
                     log.info("session resumed")
                     connected.set()
+                    await self._push_presence(ws)
+
+    async def _push_presence(self, ws) -> None:
+        """Set status and custom status again after the session is up.
+
+        Discord applies presence from IDENTIFY, but a custom status can be
+        dropped when the session is resumed or re-identified. Clients send a
+        PRESENCE_UPDATE; doing the same keeps the note attached to the session.
+        """
+        await ws.send(json.dumps({"op": 3, "d": presence_payload()}))
+        log.info(
+            "presence set: status=%s custom_status=%s",
+            STATUS,
+            CUSTOM_STATUS if CUSTOM_STATUS else "(none)",
+        )
 
     def _forget_session(self) -> None:
         self.session_id = None
